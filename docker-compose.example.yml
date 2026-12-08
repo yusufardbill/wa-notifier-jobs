@@ -1,0 +1,16 @@
+# Contoh menjalankan worker di VPS. Sesuaikan network dengan stack NotaKilat.
+services:
+  wa-worker:
+    build: .                       # atau image dari registry Ops
+    container_name: wa-worker
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - wa-data:/app/data          # sesi WhatsApp: JANGAN dihapus
+    # Port 8080 hanya untuk jaringan internal / localhost. Jangan publish ke 0.0.0.0.
+    ports:
+      - "127.0.0.1:8080:8080"
+    stop_grace_period: 15s
+
+volumes:
+  wa-data:
