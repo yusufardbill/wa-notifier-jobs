@@ -11,8 +11,8 @@ import (
 	"time"
 )
 
-// Same value app/webhooks/internal_wa.py:sign produces in NotaKilat.
-func TestSignMatchesNotaKilat(t *testing.T) {
+// Same value app/webhooks/internal_wa.py:sign produces in CekServis.
+func TestSignMatchesCekServis(t *testing.T) {
 	got := Sign("test-worker-secret", "1700000000", []byte(`{"message_id":"m1","text":"cek"}`))
 	want := "756159e103a2ba926a50cbce4b89e85a546c37893e9119ca3555a34a10d6e15f"
 	if got != want {

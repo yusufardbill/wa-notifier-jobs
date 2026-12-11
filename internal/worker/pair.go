@@ -48,7 +48,7 @@ type PairResult struct {
 // to type on that phone (WhatsApp > Perangkat tertaut > Tautkan dengan nomor
 // telepon). Without a phone it prints QR codes to the log to scan instead.
 // Success is finished in the background: the number is connected and
-// registered with NotaKilat as standby ("cadangan"/"siaga").
+// registered with CekServis as standby ("cadangan"/"siaga").
 func (m *Manager) Pair(phone string) (PairResult, error) {
 	if !m.pairing.TryLock() {
 		return PairResult{}, errors.New("pairing lain sedang berjalan, tunggu selesai")
@@ -166,7 +166,7 @@ func (m *Manager) finishPair(client *whatsmeow.Client, nMu *sync.Mutex, np **Num
 	ctx, cancel := context.WithTimeout(m.rootCtx, 30*time.Second)
 	defer cancel()
 	if err := m.app.Register(ctx, n.Phone, ""); err != nil {
-		m.log.Error("daftar nomor ke NotaKilat gagal (akan dicoba lagi lewat heartbeat)", "phone", n.Phone, "err", err)
+		m.log.Error("daftar nomor ke CekServis gagal (akan dicoba lagi lewat heartbeat)", "phone", n.Phone, "err", err)
 	}
 }
 

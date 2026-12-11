@@ -1,8 +1,10 @@
-// Package flask talks to the NotaKilat web app over its signed internal API.
+// Package flask talks to the CekServis web app over its signed internal API.
 //
 // Every request carries X-NK-Timestamp (unix seconds) and X-NK-Signature =
-// hex(HMAC-SHA256(secret, timestamp + raw body)). NotaKilat refuses a wrong
+// hex(HMAC-SHA256(secret, timestamp + raw body)). CekServis refuses a wrong
 // signature or a clock skew above 60 seconds, so keep the VPS clock in sync.
+// "NK" is the historical name (NotaKilat); the headers stay as they are
+// because the web app checks them.
 package flask
 
 import (
@@ -20,7 +22,7 @@ import (
 	"time"
 )
 
-// Sign returns the signature NotaKilat expects for body at timestamp ts.
+// Sign returns the signature CekServis expects for body at timestamp ts.
 func Sign(secret, ts string, body []byte) string {
 	mac := hmac.New(sha256.New, []byte(secret))
 	mac.Write([]byte(ts))
@@ -32,7 +34,7 @@ type Client struct {
 	BaseURL string
 	Secret  string
 	HTTP    *http.Client
-	// Retries for network errors and 5xx. NotaKilat dedups messages by id.
+	// Retries for network errors and 5xx. CekServis dedups messages by id.
 	Retries int
 	Now     func() time.Time
 }
@@ -41,8 +43,8 @@ func New(baseURL, secret string, timeout time.Duration) *Client {
 	return &Client{BaseURL: baseURL, Secret: secret, HTTP: &http.Client{Timeout: timeout}, Retries: 3, Now: time.Now}
 }
 
-// ErrRejected is a 4xx from NotaKilat: retrying will not help.
-var ErrRejected = errors.New("ditolak NotaKilat")
+// ErrRejected is a 4xx from CekServis: retrying will not help.
+var ErrRejected = errors.New("ditolak CekServis")
 
 func (c *Client) post(ctx context.Context, path string, payload, out any) error {
 	body, err := json.Marshal(payload)
@@ -98,7 +100,7 @@ type Inbound struct {
 	Timestamp int64   `json:"timestamp"`
 }
 
-// Inbound hands one message to NotaKilat and returns the reply ("" = none).
+// Inbound hands one message to CekServis and returns the reply ("" = none).
 func (c *Client) Inbound(ctx context.Context, msg Inbound) (string, error) {
 	var out struct {
 		Reply *string `json:"reply"`
@@ -142,7 +144,7 @@ func (c *Client) Heartbeat(ctx context.Context, h Heartbeat) (HeartbeatReply, er
 	return out, err
 }
 
-// Register tells NotaKilat a number was just paired; it joins as standby.
+// Register tells CekServis a number was just paired; it joins as standby.
 func (c *Client) Register(ctx context.Context, phone, label string) error {
 	return c.post(ctx, "/internal/wa/register", map[string]string{"phone": phone, "label": label}, nil)
 }

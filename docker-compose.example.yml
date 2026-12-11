@@ -1,4 +1,4 @@
-# Contoh menjalankan worker di VPS. Sesuaikan network dengan stack NotaKilat.
+# Contoh menjalankan worker di VPS. Sesuaikan network dengan stack CekServis.
 services:
   wa-worker:
     build: .                       # atau image dari registry Ops

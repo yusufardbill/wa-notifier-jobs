@@ -1,4 +1,4 @@
-// wa-worker: the NotaKilat WhatsApp worker (ADR 0012).
+// wa-worker: the CekServis WhatsApp worker (ADR 0012).
 //
 //	wa-worker               run the worker (all paired numbers)
 //	wa-worker pair <nomor>  ask the running worker for a pair code
@@ -134,7 +134,7 @@ func pair(phone string) error {
 		fmt.Printf("\n  KODE: %s\n\n", out["code"])
 	}
 	fmt.Println(out["message"])
-	fmt.Println("Setelah tertaut, nomor otomatis terdaftar di NotaKilat sebagai cadangan/siaga.")
+	fmt.Println("Setelah tertaut, nomor otomatis terdaftar di CekServis sebagai cadangan/siaga.")
 	return nil
 }
 

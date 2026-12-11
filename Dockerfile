@@ -1,4 +1,4 @@
-# NotaKilat WhatsApp worker. Sesi WhatsApp disimpan di /app/data (volume).
+# CekServis WhatsApp worker. Sesi WhatsApp disimpan di /app/data (volume).
 # go-sqlite3 butuh CGO, jadi build di Debian lalu jalan di distroless/base (glibc).
 
 FROM golang:1.26-bookworm AS build

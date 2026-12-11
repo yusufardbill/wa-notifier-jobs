@@ -10,10 +10,10 @@ import (
 )
 
 type Config struct {
-	// Base URL of the NotaKilat web app, e.g. https://notakilat.id.
+	// Base URL of the CekServis web app, e.g. https://cekservis.shaziadev.id.
 	AppURL string
 	// Shared secret for the HMAC on every /internal/wa/* call. Same value as
-	// WA_WORKER_SECRET in NotaKilat.
+	// WA_WORKER_SECRET in CekServis.
 	Secret string
 	// whatsmeow session store. Default: SQLite file in /app/data.
 	StoreDialect string
@@ -28,9 +28,9 @@ type Config struct {
 	TypingPerChar time.Duration
 	TypingMin     time.Duration
 	TypingMax     time.Duration
-	// How often each number reports to NotaKilat.
+	// How often each number reports to CekServis.
 	HeartbeatEvery time.Duration
-	// Waiting for NotaKilat to answer one message (the AI may take a while).
+	// Waiting for CekServis to answer one message (the AI may take a while).
 	InboundTimeout time.Duration
 	LogLevel       string
 	// Name shown on the phone under "Perangkat tertaut".
@@ -69,7 +69,7 @@ func Load() (Config, error) {
 		HeartbeatEvery: seconds("HEARTBEAT_SECONDS", 60),
 		InboundTimeout: seconds("INBOUND_TIMEOUT", 30),
 		LogLevel:       env("LOG_LEVEL", "INFO"),
-		DeviceName:     env("DEVICE_NAME", "NotaKilat"),
+		DeviceName:     env("DEVICE_NAME", "CekServis"),
 	}
 	var missing []string
 	if c.AppURL == "" {

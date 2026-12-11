@@ -11,7 +11,7 @@ import (
 	"go.mau.fi/whatsmeow/types/events"
 )
 
-// MaxText caps what is forwarded to NotaKilat.
+// MaxText caps what is forwarded to CekServis.
 const MaxText = 2000
 
 // Skip reports why a message is not forwarded ("" = forward it).
@@ -66,7 +66,7 @@ type LIDResolver interface {
 
 // SenderPhone is the sender's phone number in digits ("6281234567890"), or ""
 // when only a LID is known (ADR 0012 §4). Codes and *cek* are never matched
-// against a LID: NotaKilat answers "Kirim dari WhatsApp yang nomornya terdaftar".
+// against a LID: CekServis answers "Kirim dari WhatsApp yang nomornya terdaftar".
 func SenderPhone(ctx context.Context, info types.MessageInfo, lids LIDResolver) string {
 	if info.Sender.Server == types.DefaultUserServer && info.Sender.User != "" {
 		return info.Sender.User
@@ -90,7 +90,7 @@ type StatusReport struct {
 	Until  time.Time
 }
 
-// StatusFromEvent maps whatsmeow events to the number status NotaKilat keeps
+// StatusFromEvent maps whatsmeow events to the number status CekServis keeps
 // (ADR 0012 §6). WhatsApp has no "is this number safe" API, so the status is
 // inferred from these signals. ok=false: the event says nothing about health.
 func StatusFromEvent(evt any, now time.Time) (StatusReport, bool) {

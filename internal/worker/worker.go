@@ -1,6 +1,6 @@
 // Package worker holds every paired WhatsApp number in one process
-// (ADR 0012). It only transports: each incoming message goes to NotaKilat,
-// and the reply NotaKilat returns is sent back like a person would (wait,
+// (ADR 0012). It only transports: each incoming message goes to CekServis,
+// and the reply CekServis returns is sent back like a person would (wait,
 // read, type, send). It never starts a conversation.
 package worker
 
@@ -229,7 +229,7 @@ func (m *Manager) process(n *Number, e *events.Message) {
 	if phone := SenderPhone(ctx, e.Info, m.store.LIDMap); phone != "" {
 		msg.FromPhone = &phone
 	}
-	// NotaKilat handles the message right away (a DAFTAR code is recorded
+	// CekServis handles the message right away (a DAFTAR code is recorded
 	// before any delay); only the reply waits.
 	reply, err := m.app.Inbound(ctx, msg)
 	if err != nil {
@@ -315,7 +315,7 @@ func (m *Manager) heartbeatAll(ctx context.Context) {
 		reply, err := m.app.Heartbeat(hctx, hb)
 		cancel()
 		if errors.Is(err, flask.ErrRejected) {
-			// Unknown to NotaKilat (e.g. database reset): register it again.
+			// Unknown to CekServis (e.g. database reset): register it again.
 			_ = m.app.Register(ctx, n.Phone, "")
 			continue
 		}
